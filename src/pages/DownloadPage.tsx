@@ -7,9 +7,12 @@ import { siteConfig } from '../config/siteConfig';
 import { screenshotPaths } from '../config/seo';
 
 const screenshots = [
-  { src: screenshotPaths.match, alt: 'Two pens facing off on the classroom desk during a Tournament match', label: 'Tournament match', width: 336, height: 622 },
-  { src: screenshotPaths.weekly, alt: 'Weekly Tournament screen with three rival stages and the Clean Sweep challenge', label: 'Weekly Tournament', width: 390, height: 843 },
-  { src: screenshotPaths.garage, alt: 'Pen Garage showing grip and nib upgrades for the Classic Ballpoint', label: 'Pen Garage upgrades', width: 390, height: 843 },
+  { src: screenshotPaths.match, alt: 'Two pens facing off on the classroom desk during a Tournament match', label: 'Tournament match', width: 720, height: 1558 },
+  { src: screenshotPaths.duel, alt: 'Neel and Ishaan facing off in a private duel', label: 'Private duel', width: 360, height: 740 },
+  { src: screenshotPaths.rooms, alt: 'Room options for two, four or eight players', label: 'Play with friends', width: 360, height: 740 },
+  { src: screenshotPaths.max, alt: 'Level five grip on the Nebula Vortex Spinner', label: 'Workbench', width: 360, height: 740 },
+  { src: screenshotPaths.weekly, alt: 'Weekly Tournament screen with three rival stages and the Clean Sweep challenge', label: 'Weekly Tournament', width: 720, height: 1558 },
+  { src: screenshotPaths.garage, alt: 'Vortex Spinner in the Pen Garage', label: 'Pen Garage upgrades', width: 720, height: 1558 },
 ];
 
 export function DownloadPage() {
@@ -92,8 +95,8 @@ export function DownloadPage() {
           <h2 id="android-gameplay-heading" className="font-display text-2xl font-bold text-white">How the classroom pen battle works</h2>
           <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-300">
             Pull back and release to flick your pen. Angle the hit to push your rival off the desk without sliding off yourself.
-            Play against 24 Tournament rivals, enter the weekly bracket, or take turns on one phone in Pass &amp; Play.
-            {siteConfig.features.onlineMultiplayerLive && ' Ranked 1v1 pairs you with another player online.'}
+            Play against 24 Tournament rivals, enter the weekly bracket, or take turns on one phone in Local Duel.
+            {siteConfig.features.onlineMultiplayerLive && ' Play Ranked 1v1 online or host a private duel or knockout cup in Friends.'}
           </p>
           <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-300">
             Earn Aura Points to unlock pens and upgrade their grip and nib for Tournament matches.
@@ -103,7 +106,7 @@ export function DownloadPage() {
             {screenshots.map(({ src, alt, label, width, height }) => (
               <figure key={src} className="overflow-hidden rounded-xl border border-[var(--site-rule)] bg-[var(--site-panel)]">
                 <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"
-                  className="mx-auto block h-auto w-full" />
+                  className="mx-auto block aspect-[360/779] w-full bg-[#10111b] object-contain" />
                 <figcaption className="px-3 py-2 text-sm font-semibold text-[var(--site-text)]">{label}</figcaption>
               </figure>
             ))}

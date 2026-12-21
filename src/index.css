@@ -876,7 +876,7 @@
 }
 
 .reel-replay {
-  aspect-ratio: 168 / 311;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
   background: #1c3334;
 }
@@ -973,4 +973,35 @@
 @keyframes hero-headline-enter {
   from { transform: translateY(5px); }
   to { transform: translateY(0); }
+}
+
+.friends-feature {
+  background: radial-gradient(ellipse at 78% 40%, #552d37aa, transparent 57%), #181824;
+  scroll-margin-top: 68px;
+}
+.friends-kicker {
+  font: bold clamp(.65rem, 1.1vw, .8rem) ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+}
+.friends-choices { display: flex; gap: clamp(8px,2vw,28px); margin-top: 1.4rem; border-bottom: 1px solid var(--site-rule); }
+.friends-choices button {
+  min-height: 48px; font-size: clamp(.73rem,3.35vw,.94rem); font-weight: 700;
+  color: var(--site-muted); border-bottom: 3px solid transparent;
+}
+.friends-choices button[aria-pressed=true] { color: var(--site-accent); border-color: currentColor; }
+.duel-print { transform: rotate(-2deg); margin: 2% auto; width: 96%; max-width: 560px; }
+.duel-print button { display:grid; place-items:center; width:44px; height:44px; border:1px solid #ebbe7d7a; color:#ffdda1; }
+.duel-print button:hover { background:#ffdda122; }
+.duel-pair { display:flex; position:relative; isolation:isolate; background:#ffda99; padding:3px; box-shadow: 6px 7px #a84e36, 12px 14px 24px #0b071280; }
+.duel-pair figure { width:55%; position:relative; overflow:hidden; clip-path: polygon(0 0,100% 0,82% 100%,0 100%); }
+.duel-pair figure+figure { margin-left:-9%; clip-path:polygon(18% 0,100% 0,100% 100%,0 100%); }
+.duel-pair img { width:100%; aspect-ratio: .88; object-fit:cover; }
+.duel-pair figcaption { font: 700 clamp(1.6rem,4vw,3.4rem)/1 var(--font-display); position:absolute; inset:auto 0 0; padding:24% 9% 7%; background:linear-gradient(transparent,#111222f5); color:#fff1d6; }
+.duel-pair figure+figure figcaption { text-align:right; }
+.duel-pair span { position:absolute; top:53%; left:50%; transform:translate(-50%,-50%) skew(-10deg) rotate(-6deg); font:900 clamp(2rem,5vw,4rem)/1 var(--font-display); color:#ffe4a4; text-shadow:3px 3px #a63525,0 3px 14px #120711; }
+@media (prefers-reduced-motion:no-preference) {
+  .duel-pair img { animation: ink-settle .48s ease-out; }
+  @keyframes ink-settle { from {transform: scale(1.09); filter:sepia(.6)} }
 }

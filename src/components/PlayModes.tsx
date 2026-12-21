@@ -15,8 +15,8 @@ const modes = [
     id: 'ranked', title: 'Ranked 1v1', icon: Swords, format: 'Online · Head to head',
     headline: 'Put your rating on the line.',
     detail: siteConfig.features.onlineMultiplayerLive
-      ? 'Bring a pen you own and challenge another player. Every pen follows the same ranked physics.'
-      : 'Ranked matchmaking is currently unavailable. You can still play Tournament or Pass & Play offline.',
+      ? 'Bring a pen you own and challenge another player. Choose your state or union territory in Friends → Standings to compare your rank across your state and India.'
+      : 'Ranked matchmaking is currently unavailable. You can still play Tournament or Local Duel offline.',
     pens: ['hyper-gel-pro', 'vortex-spinner'],
   },
   {
@@ -27,9 +27,9 @@ const modes = [
     link: { href: '#showcase', label: 'See the game in action' },
   },
   {
-    id: 'pass', title: 'Pass & Play', icon: UsersRound, format: 'Two players · One phone',
+    id: 'pass', title: 'Local Duel', icon: UsersRound, format: 'Two players · One phone',
     headline: 'Hand it to a friend.',
-    detail: 'Take turns on the same phone and settle it at the desk. Play anywhere, even offline.',
+    detail: 'Choose any character and pen, then take turns on the same phone. No connection needed.',
     pens: ['classic-ballpoint', 'neon-highlighter'],
   },
 ];

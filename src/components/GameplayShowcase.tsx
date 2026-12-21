@@ -6,7 +6,7 @@ const captures = [
   {
     id: 'replay', title: 'Tournament Replay',
     headline: 'One flick changes the round.',
-    description: 'Watch the follow-up flick catch the rival and send it off the desk.',
+    description: 'Watch the Gold Fountain spin into a Whip Crit and push Aarav to the edge.',
     alt: 'Pen Fight Aura Wars Tournament gameplay replay',
   },
   {
@@ -17,17 +17,36 @@ const captures = [
   },
   {
     id: 'garage', title: 'Upgrades',
-    headline: 'Find the right upgrade.',
-    description: 'Improve the grip or nib of a pen you own. The Workbench shows what each upgrade changes before you spend Aura Points.',
-    alt: 'Pen Garage Workbench with the Classic Ballpoint and grip and nib upgrades',
+    headline: 'Make the pen yours.',
+    description: 'Swipe through your collection, change skins and spend Aura Points on grip and nib upgrades.',
+    alt: 'Vortex Spinner and its upgrade options in the Pen Garage',
   },
   {
-    id: 'progress', title: 'Progress',
-    headline: 'See your next unlock.',
-    description: 'Check the rivals you’ve defeated, your Aura Points, and what it takes to earn the next pen.',
-    alt: 'Progress screen showing Aura Points, rivals defeated, and the next pen unlock',
+    id: 'max', title: 'Workbench',
+    headline: 'See a level 5 grip.',
+    description: 'Look closely at the Vortex Spinner. The upgraded grip changes its silhouette and helps it brake sooner after a hit.',
+    alt: 'Vortex Spinner with the Nebula skin and a level five grip',
   },
 ];
+
+function MatchReplay({ label }: { label: string }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="relative">
+      <video ref={video} className="reel-replay block w-full rounded-[1.25rem]" controls playsInline muted
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+        preload="none" poster="/media/arena-poster.jpg" aria-label={label}>
+        <source src="/media/arena.webm" type="video/webm" />
+        <source src="/media/arena.mp4" type="video/mp4" />
+      </video>
+      {!playing && <button type="button" className="absolute left-1/2 top-1/2 flex min-h-12 -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--site-accent)] px-4 text-sm font-bold text-[#201923] shadow-lg"
+        onClick={() => video.current?.play().catch(() => setPlaying(false))}>
+        <Play size={16} fill="currentColor" /> Play clip
+      </button>}
+    </div>
+  );
+}
 
 export function GameplayShowcase() {
   const [active, setActive] = useState(captures[0]);
@@ -98,14 +117,10 @@ export function GameplayShowcase() {
             <figure className="replay-stage reel-stage relative isolate grid place-items-center overflow-hidden px-4 py-6">
               <div key={active.id} className="reel-device relative w-full overflow-hidden rounded-[1.65rem] border border-[#ffd7a56a] p-1.5">
                 {active.id === 'replay' ? (
-                  <video className="reel-replay block w-full rounded-[1.25rem]" controls playsInline muted
-                    preload="none" poster="/media/arena-poster.jpg" aria-label={active.alt}>
-                    <source src="/media/arena.webm" type="video/webm" />
-                    <source src="/media/arena.mp4" type="video/mp4" />
-                  </video>
+                  <MatchReplay label={active.alt} />
                 ) : (
-                  <img src={`/media/${active.id}.jpg`} alt={active.alt} width={390} height={843} loading="lazy" decoding="async"
-                    className="block aspect-[9/16] h-auto w-full rounded-[1.25rem] object-cover object-center" />
+                  <img src={`/media/${active.id}.jpg`} alt={active.alt} width={active.id === 'max' ? 360 : 720} height={active.id === 'max' ? 740 : 1558} loading="lazy" decoding="async"
+                    className="block h-auto w-full rounded-[1.25rem]" />
                 )}
               </div>
             </figure>

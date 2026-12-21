@@ -4,7 +4,8 @@ import CardNav from './react-bits/CardNav';
 import { siteConfig } from '../config/siteConfig';
 
 const NAV_ITEMS = [
-  { label: 'Features', to: '/#features' },
+  { label: 'Friends', to: '/#friends' },
+  { label: 'Modes', to: '/#features' },
   { label: 'Gameplay', to: '/#showcase' },
   { label: 'Pens', to: '/#pens' },
   { label: 'Download', to: '/download' },
@@ -17,7 +18,8 @@ const MOBILE_CARDS = [
     { label: 'Try a flick', href: '/#practice' },
     { label: 'Gameplay', href: '/#showcase' },
   ] },
-  { label: 'Pen Garage', bgColor: '#3f2933', textColor: '#fff1d6', links: [
+  { label: 'Explore', bgColor: '#3f2933', textColor: '#fff1d6', links: [
+    { label: 'Play with friends', href: '/#friends' },
     { label: 'Meet the pens', href: '/#pens' },
   ] },
   { label: 'Get started', bgColor: '#343047', textColor: '#fff1d6', links: [

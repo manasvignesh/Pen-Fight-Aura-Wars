@@ -3,7 +3,7 @@ import { siteConfig } from './siteConfig';
 export const pages = {
   '/': {
     title: 'Pen Fight Aura Wars | Android Pen Fighting Game',
-    description: 'Turn your school desk into an arena in Pen Fight Aura Wars. Flick pens, climb a 24-rival Tournament, upgrade your gear, and download the Android APK.',
+    description: 'Download Pen Fight Aura Wars for Android. Flick pens across a classroom desk, battle 24 rivals or invite friends to private duels and knockout cups.',
   },
   '/download': {
     title: 'Download Pen Fight Aura Wars APK for Android',
@@ -33,7 +33,10 @@ const notFound = {
 };
 
 export const screenshotPaths = {
-  match: '/media/arena-poster.jpg',
+  match: '/media/match.jpg',
+  duel: '/media/duel.jpg',
+  rooms: '/media/rooms.jpg',
+  max: '/media/max.jpg',
   weekly: '/media/weekly.jpg',
   garage: '/media/garage.jpg',
 };
@@ -84,7 +87,7 @@ export function pageSeo(pathname: string): SeoTag[] {
       '@id': new URL('/#video-game', origin).href,
       name: siteConfig.appName,
       url: new URL('/', origin).href,
-      description: 'An Android pen fighting game where players flick pens to knock rivals off a classroom desk. Play solo tournaments or share one phone in Pass & Play.',
+      description: 'An Android pen fighting game where players flick pens to knock rivals off a classroom desk. Challenge friends online, host a knockout cup or share one phone in Local Duel.',
       operatingSystem: apk.minAndroidVersion ? `${apk.minAndroidVersion} or newer` : 'Android',
       applicationCategory: 'GameApplication',
       gamePlatform: 'Android',

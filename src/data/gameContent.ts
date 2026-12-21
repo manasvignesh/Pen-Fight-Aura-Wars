@@ -117,6 +117,18 @@ export const COLLECTIBLE_PENS: CollectiblePen[] = [
 
 export const SUPPORT_FAQS: SupportFaqItem[] = [
   {
+    id: 'faq-friends',
+    category: 'Multiplayer',
+    question: 'Which code do I need to play with friends?',
+    answer: 'Use a 12-character friend code in Friends → Add friend. Once the request is accepted, tap Challenge. To join a private match or cup, use the 8-character room code in Friends → Rooms instead. For two people sharing one phone, choose Local Duel.',
+  },
+  {
+    id: 'faq-standings',
+    category: 'Multiplayer',
+    question: 'Where can I see my state and national rankings?',
+    answer: 'Open Friends → Standings, select your state or union territory and tap View leaderboards. Private duels do not change your rating.',
+  },
+  {
     id: 'faq-google-play-vs-apk',
     category: 'Downloads',
     question: 'Should I install Pen Fight Aura Wars from Google Play or via the official APK?',
