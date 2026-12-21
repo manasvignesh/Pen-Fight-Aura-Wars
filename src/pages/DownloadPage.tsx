@@ -110,9 +110,9 @@ export function DownloadPage() {
           </div>
         </section>
 
-        {apk.version === '1.2.7' && <section aria-labelledby="release-notes-heading" className="mt-7 border-t border-white/10 pt-6">
-          <h2 id="release-notes-heading" className="font-display text-2xl font-bold text-white">What’s new in 1.2.7</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">Stronger flick, hit, and ring-out vibrations, with an on/off toggle and a vibration test in Settings.</p>
+        {apk.version === '1.2.30' && <section aria-labelledby="release-notes-heading" className="mt-7 border-t border-white/10 pt-6">
+          <h2 id="release-notes-heading" className="font-display text-2xl font-bold text-white">What’s new in 1.2.30</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">Friend challenges, private duels, knockout tournaments and regional standings, alongside ranked and offline play.</p>
         </section>}
 
         <Link to="/support" data-download-spark className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-lg text-sm font-semibold text-[var(--site-accent)] hover:underline">
