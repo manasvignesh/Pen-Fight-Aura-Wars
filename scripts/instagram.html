@@ -5,7 +5,11 @@
   if (!apple || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
   const instagram = /Instagram/i.test(ua);
   const installing = location.hash === '#install';
-  if (!instagram && !installing) return;
+  const safari = /Version\/.*Safari\//i.test(ua) && !/CriOS|FxiOS|EdgiOS|FBAV|FBAN/i.test(ua);
+  if (!instagram && !installing) {
+    if (!safari || location.hash) return;
+    try { if (localStorage.getItem('aura-install-seen')) return; } catch {}
+  }
   if (instagram) {
     try { if (sessionStorage.getItem('aura-play-here')) return; } catch {}
   }
@@ -26,8 +30,22 @@
       #aura-browser details{margin-top:18px;color:#cbcbd8;font-size:15px}
       #aura-browser summary{color:#ffcc9e;padding:8px 0;cursor:pointer}
       #aura-browser input{width:100%;color:white;background:#11111b;padding:10px;font-size:16px;user-select:text;-webkit-user-select:text}
-    </style>
-    <header><img width="50" height="50" src="/play/apple-touch-icon.png" alt="">PEN FIGHT / AURA WARS</header>
+      #aura-browser header{margin:-22px -22px 0;padding:22px 20px;min-height:106px;background:linear-gradient(90deg,#171620 8%,#171620ef 35%,transparent 90%),url('/media/illustrations/classroom-match-480.webp') right 30%/cover;box-shadow:inset 0 -2px #ff9e79}
+      #aura-browser header img{border-radius:12px}
+      #aura-browser header span{max-width:100px}
+      #aura-browser ol{list-style:none;padding:0;margin:16px 0}
+      #aura-browser li{display:flex;align-items:center;gap:12px;border-top:1px solid #444353;padding:12px 5px;font-size:15px}
+      #aura-browser small{display:block;color:#cdcbd9;line-height:1.35;font-size:13px;margin-top:3px}
+      #aura-browser .step{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;background:#313853;color:#b7ceff;font:700 14px system-ui;border-radius:10px}
+      #aura-browser svg{height:26px;width:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      @media(prefers-reduced-motion:no-preference){
+        #aura-browser li{animation:aura-row 1.55s ease var(--at) both}
+        #aura-browser .step:after{content:'';position:absolute;right:-2px;bottom:0;border-radius:50%;border:3px solid #ffa789;width:20px;height:20px;animation:aura-tap 1s ease calc(var(--at) + .28s) both}
+        @keyframes aura-row{0%,100%{background:transparent}20%,78%{background:#303247;transform:translateX(4px)}}
+        @keyframes aura-tap{0%{opacity:0;transform:scale(.2)}24%{opacity:1;transform:scale(.65)}100%{opacity:0;transform:scale(2.1)}}
+      }
+      @media(max-height:670px){#aura-browser header{min-height:68px;padding:10px 20px}#aura-browser h2{font-size:22px;margin-top:12px}#aura-browser li{padding:8px 2px}}\n    </style>
+    <header><img width="50" height="50" src="/play/apple-touch-icon.png" alt=""><span>PEN FIGHT<br>AURA WARS</span></header>
     ${instagram ? `
       <h2 id="aura-browser-title">Play on your Home Screen</h2>
       <p>Open the game in Safari to add its icon. Or play right here in Instagram.</p>
@@ -38,14 +56,17 @@
         <button data-copy>Copy game link for Safari</button>
         <div role="status"></div>
       </details>` : `
-      <h2 id="aura-browser-title">Add Aura Wars</h2>
-      <p>1. Tap <b>Share</b> in Safari. If it’s hidden, open the page menu or <b>•••</b> first.</p>
-      <p>2. Scroll to <b>Add to Home Screen</b>.</p>
-      <p>3. Keep <b>Open as Web App</b> on if shown, then tap <b>Add</b>.</p>
-      <button class="primary" data-play>Continue to game</button>`}`;
+      <h2 id="aura-browser-title">Add to your Home Screen</h2>
+      <ol>
+        <li style="--at:.15s"><span class="step" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 9H4v13h16V9h-4M12 15V2m-4 4 4-4 4 4"/></svg></span><span>1. Tap <b>Share</b> in Safari<small>Hidden? Open the page menu or ••• first.</small></span></li>
+        <li style="--at:1.7s"><span class="step" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></svg></span><span>2. Scroll to <b>Add to Home Screen</b><small>Tap it to create the game icon.</small></span></li>
+        <li style="--at:3.25s"><span class="step" aria-hidden="true">Add</span><span>3. Tap <b>Add</b><small>Leave Open as Web App on if shown.</small></span></li>
+      </ol>
+      <button class="primary" data-play>Play now without installing</button>`}`;
   document.body.append(box);
   box.addEventListener('close', () => {
     if (instagram) { try { sessionStorage.setItem('aura-play-here','1'); } catch {} }
+    else { try { localStorage.setItem('aura-install-seen','1'); } catch {} }
     box.remove();
   });
   box.querySelector('[data-play]').onclick = () => box.close();
@@ -66,7 +87,7 @@
         field.select();
       }
     };
-  } else {
+  } else if (installing) {
     history.replaceState(history.state,'',location.pathname+location.search);
   }
   box.showModal();
