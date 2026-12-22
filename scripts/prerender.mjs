@@ -55,3 +55,16 @@ try {
 } finally {
   await server.close();
 }
+
+/* Keep the Instagram handoff across game bundle refreshes and offline updates. */
+const play = new URL('play/index.html', output);
+const sw = new URL('play/sw.js', output);
+const guide = await readFile(new URL('./instagram.html', import.meta.url), 'utf8');
+const html = (await readFile(play, 'utf8')).replace('</body>', () => guide + '</body>');
+const { createHash } = await import('node:crypto');
+const revision = createHash('sha256').update(html).digest('hex');
+const worker = await readFile(sw, 'utf8');
+const entry = /url:"\/play\/",revision:"[^"]+"/;
+if (!html.includes(guide) || !entry.test(worker)) throw new Error('Check game entry and offline cache before publishing');
+await writeFile(play, html);
+await writeFile(sw, worker.replace(entry, 'url:"/play/",revision:"' + revision + '"'));

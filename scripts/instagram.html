@@ -1,0 +1,74 @@
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!apple || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
+  const instagram = /Instagram/i.test(ua);
+  const installing = location.hash === '#install';
+  if (!instagram && !installing) return;
+  if (instagram) {
+    try { if (sessionStorage.getItem('aura-play-here')) return; } catch {}
+  }
+  const url = 'https://pen-fight-aura-wars.manasvig43.workers.dev/play/';
+  const box = document.createElement('dialog');
+  if (!box.showModal) return;
+  box.id = 'aura-browser';
+  box.setAttribute('aria-labelledby', 'aura-browser-title');
+  box.innerHTML = `
+    <style>
+      #aura-browser{margin:auto;width:min(90vw,385px);padding:22px;box-sizing:border-box;max-height:88vh;overflow:auto;background:#1d1c27;border:1px solid #474659;border-top:3px solid #a9c4ff;color:#fff4e2;font:16px/1.45 system-ui;text-align:left}
+      #aura-browser::backdrop{background:#090812ed}
+      #aura-browser header{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:1px;font-weight:800;color:#ffa78b}
+      #aura-browser h2{font:800 27px/1.12 system-ui;margin:20px 0 10px}
+      #aura-browser p{margin:10px 0 20px;color:#dddbe7}
+      #aura-browser a,#aura-browser button{display:block;box-sizing:border-box;width:100%;padding:13px 6px;margin-top:11px;border:1px solid #59596e;text-align:center;font:bold 16px system-ui;text-decoration:none;color:inherit;background:transparent}
+      #aura-browser .primary{background:#adc5ff;color:#141521;clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px)}
+      #aura-browser details{margin-top:18px;color:#cbcbd8;font-size:15px}
+      #aura-browser summary{color:#ffcc9e;padding:8px 0;cursor:pointer}
+      #aura-browser input{width:100%;color:white;background:#11111b;padding:10px;font-size:16px;user-select:text;-webkit-user-select:text}
+    </style>
+    <header><img width="50" height="50" src="/play/apple-touch-icon.png" alt="">PEN FIGHT / AURA WARS</header>
+    ${instagram ? `
+      <h2 id="aura-browser-title">Play on your Home Screen</h2>
+      <p>Open the game in Safari to add its icon. Or play right here in Instagram.</p>
+      <a class="primary" href="${url.replace('https:', 'x-safari-https:')}#install">Open in Safari ↗</a>
+      <button data-play>Play here</button>
+      <details><summary>Still in Instagram?</summary>
+        Tap <b>•••</b> at the top right of Instagram, then <b>Open in external browser</b>. In Safari, tap <b>Share → Add to Home Screen → Add</b>.
+        <button data-copy>Copy game link for Safari</button>
+        <div role="status"></div>
+      </details>` : `
+      <h2 id="aura-browser-title">Add Aura Wars</h2>
+      <p>1. Tap <b>Share</b> in Safari. If it’s hidden, open the page menu or <b>•••</b> first.</p>
+      <p>2. Scroll to <b>Add to Home Screen</b>.</p>
+      <p>3. Keep <b>Open as Web App</b> on if shown, then tap <b>Add</b>.</p>
+      <button class="primary" data-play>Continue to game</button>`}`;
+  document.body.append(box);
+  box.addEventListener('close', () => {
+    if (instagram) { try { sessionStorage.setItem('aura-play-here','1'); } catch {} }
+    box.remove();
+  });
+  box.querySelector('[data-play]').onclick = () => box.close();
+  if (instagram) {
+    box.querySelector('a').onclick = () => { box.querySelector('details').open = true; };
+    box.querySelector('[data-copy]').onclick = async () => {
+      const status = box.querySelector('[role=status]');
+      try {
+        await navigator.clipboard.writeText(url+'#install');
+        status.textContent = 'Copied. Paste into Safari.';
+      } catch {
+        status.textContent = 'Press and hold to copy, then paste in Safari.';
+        const field = document.createElement('input');
+        field.readOnly = true;
+        field.value = url+'#install';
+        field.setAttribute('aria-label','Game link');
+        status.append(field);
+        field.select();
+      }
+    };
+  } else {
+    history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  box.showModal();
+})();
+</script>
