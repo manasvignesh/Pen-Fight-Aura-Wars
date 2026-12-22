@@ -1,0 +1,1 @@
+.face-off-tabs{grid-template-columns:1fr 1fr;gap:.45rem;display:grid}.face-off-tabs button{color:#dde2e9;border:1px solid #495363;border-radius:.7rem;min-height:44px;font-size:.78rem;font-weight:750}.face-off-tabs button[aria-pressed=true]{color:#ffe3b7;background:#332b28;border-color:#d6b176}

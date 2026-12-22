@@ -35,9 +35,15 @@ export function DownloadPage() {
         <header className="download-page-heading textile-section game-frame px-5 sm:px-8">
           <h1 className="max-w-[17ch] font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Download Pen Fight Aura Wars</h1>
           <p className="mt-3 max-w-[48ch] text-base text-slate-300">
-            {playStore.isLive ? 'Use Google Play for automatic updates. The official APK is also available for direct installation.' : 'Get the signed pen fight APK directly from the official website, then follow the steps below to install it.'}
+            {playStore.isLive ? 'Use Google Play for automatic updates. The official APK is also available for direct installation.' : 'Play in your browser or download the signed APK for Android.'}
           </p>
         </header>
+
+        <section className="mt-7 border-l-4 border-[var(--site-accent)] bg-[var(--site-panel)] p-5">
+          <h2 className="font-display text-2xl font-bold">Play on iPhone or iPad</h2>
+          <p className="my-3 text-sm leading-relaxed text-slate-300">Open this page in Safari and tap Play now. To keep the game on your Home Screen, open the game first, then tap Share → Add to Home Screen → Add.</p>
+          <a className="site-primary-action" href="/play/">Play now</a>
+        </section>
 
         <section id="google-play" aria-labelledby="google-play-heading" className={playStore.isLive ? 'mt-7 scroll-mt-20 rounded-xl border border-[var(--site-rule)] bg-[var(--site-panel)] p-5' : 'sr-only'}>
           <h2 id="google-play-heading" className="font-display text-xl font-bold text-white">Google Play</h2>

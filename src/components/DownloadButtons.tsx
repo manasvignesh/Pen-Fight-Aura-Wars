@@ -19,6 +19,7 @@ export function DownloadButtons() {
           </Link>
         )}
       </StarBorder>
+      <a className="site-secondary-action" href="/play/">Play in browser · iPhone</a>
       <Link to="#practice" className="site-secondary-action">Try a flick <ArrowDownRight className="size-4" aria-hidden="true" /></Link>
     </div>
   );

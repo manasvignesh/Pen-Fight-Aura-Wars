@@ -3,11 +3,19 @@
   "name": "pen-fight-aura-wars",
   "compatibility_date": "2026-11-19",
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "logs": {
+      "invocation_logs": false
+    }
   },
   "assets": {
     "directory": "./dist",
-    "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/online/*"
+    ],
+    "binding": "ASSETS"
+  },
+  "main": "online-worker.js"
 }
