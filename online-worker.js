@@ -1,8 +1,11 @@
+import { download, releases } from './releases.js';
 const server = 'https://pen-fight-royale-matchmaking.onrender.com';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/releases') return releases(request, env.RELEASES);
+    if (url.pathname.startsWith('/downloads/')) return download(request, env, ctx);
     if (!url.pathname.startsWith('/api/online/')) return env.ASSETS.fetch(request);
     const origin = request.headers.get('Origin');
     if (origin && origin !== url.origin) return new Response(null, { status: 403 });

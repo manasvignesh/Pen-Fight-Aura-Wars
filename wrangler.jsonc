@@ -13,9 +13,18 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/api/online/*"
+      "/api/online/*",
+      "/downloads/*",
+      "/api/releases"
     ],
     "binding": "ASSETS"
   },
-  "main": "online-worker.js"
+  "main": "online-worker.js",
+  "d1_databases": [
+    {
+      "binding": "RELEASES",
+      "database_name": "aura-wars-releases",
+      "database_id": "584c13e9-50b2-427d-8ef9-8f1b06411d21"
+    }
+  ]
 }

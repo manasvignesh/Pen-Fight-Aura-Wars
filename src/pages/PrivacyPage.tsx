@@ -21,7 +21,7 @@ const TOC_ITEMS = [
 
 export function PrivacyPage() {
   const effectiveDate = siteConfig.legal.effectiveDate ?? 'November 23, 2026';
-  const lastUpdated = siteConfig.legal.lastUpdated ?? 'November 23, 2026';
+  const lastUpdated = 'December 22, 2026';
 
   return (
     <Layout>
@@ -77,7 +77,7 @@ export function PrivacyPage() {
                 This policy applies to the Android application (<code className="font-mono text-xs">{siteConfig.packageName}</code>), its connected online services, and this official website.
               </p>
               <p>
-                We collect and process only the information needed to operate gameplay features, authenticate player accounts, synchronize progress, support online multiplayer and leaderboards, serve in-game advertising through Google AdMob, prevent cheating or abuse, and respond to support requests.
+                We collect and process only the information needed to operate gameplay features, authenticate player accounts, synchronize progress, support online multiplayer and leaderboards, serve in-game advertising through Google AdMob, prevent cheating or abuse, measure downloads and first launches, check for updates, and respond to support requests.
               </p>
             </section>
 
@@ -85,6 +85,9 @@ export function PrivacyPage() {
               <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
                 2. Information We Collect &amp; Why
               </h2>
+              <p>
+                We count Android APK requests by day and version. Starting with build 38, Android sends a random installation receipt, first launch time, build, distribution channel and whether this is a new install or upgrade. This includes guest play. We keep a hash of the receipt to prevent duplicate counts, plus the day in India, build, channel and install type in Cloudflare D1. These records are separate from player profiles. Reinstalling creates a new receipt.
+              </p>
               <p>
                 Depending on the features you use (offline play vs. signed-in cloud play and online multiplayer), the game and its integrated third-party SDKs may collect or process the following categories of data:
               </p>
