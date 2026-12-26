@@ -101,7 +101,7 @@ export function DownloadPage() {
           <h2 id="android-gameplay-heading" className="font-display text-2xl font-bold text-white">How the classroom pen battle works</h2>
           <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-300">
             Pull back and release to flick your pen. Angle the hit to push your rival off the desk without sliding off yourself.
-            Play against 24 Tournament rivals, enter the weekly bracket, or take turns on one phone in Local Duel.
+            Play against 48 Tournament rivals, enter the weekly bracket, or take turns on one phone in Local Duel.
             {siteConfig.features.onlineMultiplayerLive && ' Play Ranked 1v1 online or host a private duel or knockout cup in Friends.'}
           </p>
           <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-300">

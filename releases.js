@@ -1,5 +1,5 @@
 // Advance each channel only when that update is available to its players.
-const direct = { code: 38, name: '1.2.31' };
+const direct = { code: 40, name: '1.2.33' };
 const play = null;
 const dayIST = time => new Date(time + 19800000).toISOString().slice(0, 10);
 

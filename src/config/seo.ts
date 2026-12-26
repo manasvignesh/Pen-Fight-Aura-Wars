@@ -3,7 +3,7 @@ import { siteConfig } from './siteConfig';
 export const pages = {
   '/': {
     title: 'Pen Fight Aura Wars | Android Pen Fighting Game',
-    description: 'Download Pen Fight Aura Wars for Android. Flick pens across a classroom desk, battle 24 rivals or invite friends to private duels and knockout cups.',
+    description: 'Download Pen Fight Aura Wars for Android. Flick pens across a classroom desk, battle 48 rivals or invite friends to private duels and knockout cups.',
   },
   '/download': {
     title: 'Download Pen Fight Aura Wars APK for Android',

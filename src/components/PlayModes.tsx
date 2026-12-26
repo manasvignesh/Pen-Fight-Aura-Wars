@@ -6,7 +6,7 @@ import { siteConfig } from '../config/siteConfig';
 const modes = [
   {
     id: 'tournament', title: 'Tournament', icon: Trophy, format: 'Solo · Offline',
-    headline: 'Take on all 24 rivals.',
+    headline: 'Take on all 48 rivals.',
     detail: 'Win rematches, earn Aura Points, and unlock the pens you’ll need for the toughest desks.',
     pens: ['classic-ballpoint', 'chunky-marker'],
     link: { href: '#pens', label: 'Meet the pens' },
